@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Node Animations */
+.node-visited {
+  animation-name: visitedAnimation;
+  animation-duration: 1.2s;
+  animation-timing-function: ease-out;
+  animation-delay: 0s;
+  animation-direction: alternate;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: running;
+}
+
+.node-wall {
+  animation-name: wallAnimation;
+  animation-duration: 0.25s;
+  animation-timing-function: ease-out;
+  animation-delay: 0s;
+  animation-direction: alternate;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: running;
+}
+
+.node-shortest-path {
+  animation-name: shortestPath;
+  animation-duration: 1s;
+  animation-timing-function: ease-in-out;
+  animation-delay: 0s;
+  animation-direction: alternate;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: running;
+}
+
+@keyframes visitedAnimation {
+  0% {
+    transform: scale(0.3);
+    background-color: rgba(0, 0, 66, 0.75);
+    border-radius: 100%;
+  }
+
+  50% {
+    background-color: rgba(17, 104, 217, 0.75);
+  }
+
+  75% {
+    transform: scale(1.1);
+    background-color: rgba(0, 217, 159, 0.75);
+  }
+
+  100% {
+    transform: scale(1);
+    background-color: rgba(59, 130, 246, 0.85); /* Tailwind blue-500 */
+    border: 1px solid rgba(147, 197, 253, 0.4);
+  }
+}
+
+@keyframes wallAnimation {
+  0% {
+    transform: scale(0.5);
+    background-color: rgba(55, 65, 81, 0.8);
+    border-radius: 30%;
+  }
+
+  100% {
+    transform: scale(1);
+    background-color: #0f172a; /* Slate 900 */
+  }
+}
+
+@keyframes shortestPath {
+  0% {
+    transform: scale(0.6);
+    background-color: rgb(253, 224, 71);
+  }
+
+  50% {
+    transform: scale(1.1);
+    background-color: rgb(234, 179, 8);
+  }
+
+  100% {
+    transform: scale(1);
+    background-color: rgb(234, 179, 8); /* Tailwind yellow-500 */
+    border: 1px solid rgb(202, 138, 4);
+  }
+}
+
+/* Custom styles for grid container to keep it crisp */
+.grid-container {
+  display: grid;
+  grid-template-rows: repeat(20, minmax(0, 1fr));
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  user-select: none;
+}
